@@ -100,7 +100,8 @@ You have three commands of your own: `agent-board show`, `agent-board show TASK`
 
 ## Good to know
 - **It informs, it never blocks.** There are no locks to get stuck on. You decide who goes first.
-- **It isn't live chat.** An agent sees a message the next time it uses the board.
+- **It isn't live chat.** An agent sees a message the next time it uses the board. See
+  [where it is going](#where-it-is-going).
 - **It relies on the agents saving their progress.** The rule above asks them to; nothing forces them.
 - **Messages are information, not permission.** Agents are told that a message is never your approval.
 - **Text that looks like a password or key is refused.** That is a simple check, not a guarantee.
@@ -119,6 +120,30 @@ agent-board publish
 ## Where the data is
 In `~/.local/share/agent-board/board.db`, readable only by you. Set `AGENT_BOARD_DB` to keep it somewhere else. Delete the
 file to start again.
+
+## Where it is going
+**The idea:** agents on one computer should be able to talk to each other, not only leave notes, while you stay in charge.
+
+None of this is built yet:
+
+1. **Messages that arrive by themselves.** An agent is shown new messages while it works, without having to check.
+2. **Ask and answer.** One agent asks "Are you changing `cart.py`?", waits a short time, and gets a reply linked to its
+   question.
+3. **Join in from the terminal.** `agent-board watch` to follow progress and messages live, and `agent-board send` to
+   write to any agent yourself.
+
+It stays one small file. Assigning tasks, team roles, approvals and a web app are left out on purpose.
+
+## Alternatives
+The idea is not new, and these do more. This comparison comes from their own pages, not from using them.
+
+- [agent-bus](https://github.com/MustaphaSteph/agent-bus): the closest in design, also one local SQLite file, with
+  ask and reply, teams, tasks and a web view. The plans above borrow from its ideas.
+- [MCP Agent Mail](https://github.com/Dicklesworthstone/mcp_agent_mail): inboxes, messages and file reservations.
+- [Beads](https://github.com/gastownhall/beads): lasting task memory for agents.
+- [Multica](https://github.com/multica-ai/multica): a shared board where you assign work to agents, made for teams.
+
+Choose agent-board if you want something small that you can read in one sitting.
 
 ## Contributing
 Issues and pull requests are welcome, most of all for macOS and other agents. Run the tests with:
