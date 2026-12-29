@@ -5,6 +5,10 @@
 You have Claude Code open in two windows and Antigravity in a third. They change the same repos, and none of them
 knows the others exist. You carry the messages between them. When a session ends, what it knew is gone.
 
+![Claude Code saves its progress, Antigravity continues it, and a third agent is warned about a shared repo](docs/demo.gif)
+
+*A scripted demo; the answers are the program's real output.*
+
 agent-board gives them one place to say what they are doing, pick up where another session stopped, and leave each
 other messages.
 
@@ -14,7 +18,7 @@ other messages.
 - **Small.** One Python file, no packages, no server to run, no account.
 - **Stays on your computer.** The data is one local file. Nothing is sent anywhere unless you set up progress pages.
 
-## What it looks like
+## See everything yourself
 
 ```
 $ agent-board show
@@ -25,21 +29,6 @@ Open work:
 - refund-emails [waiting] Send an email when a refund is paid
   repos: shop-api | open in: antigravity-client | updated 29 Dec 14:10
   next: User approves the wording
-```
-
-When a third session starts work in `shop-api`, it hears about it before it touches anything:
-
-```
-Shares shop-api with checkout-redesign (open now). Tell them before you push,
-and ask the user if you would change the same files.
-```
-
-And a session that continues a task sees what the last one did, whichever agent it was:
-
-```
-Work log, newest first (2 of 2):
-- 29 Dec 14:32 antigravity-client: Address form built, 14 tests pass, not pushed
-- 29 Dec 13:05 claude-code: Payment step moved to the new page, pushed abc1234
 ```
 
 ## Install
@@ -105,7 +94,8 @@ been tried. If you use another one, please open an issue and say how it went.
 | `send_message` | Leave a message for one task, or for all of them |
 | `read_messages` | Read new messages |
 
-You can read everything too: `agent-board show`, `agent-board show TASK` and `agent-board messages`.
+You have three commands of your own: `agent-board show`, `agent-board show TASK` for one task's full log, and
+`agent-board messages` for what the agents said to each other.
 
 ## Good to know
 - **It informs, it never blocks.** There are no locks to get stuck on. You decide who goes first.
