@@ -16,7 +16,8 @@ other messages.
 - **Progress outlives the session.** A new window asks for `checkout-redesign` and gets its log, next step and messages.
 - **Warns about shared repos.** An agent starting in a repo that another one is using is told so straight away.
 - **Small.** One Python file, no packages, no server to run, no account.
-- **Stays on your computer.** The data is one local file. Nothing is sent anywhere unless you set up progress pages.
+- **Kept on your computer.** The data is one local file, and the board sends it nowhere unless you set up progress pages.
+  What an agent reads from it goes to that agent's AI service, like anything else it reads.
 
 ## See everything yourself
 
